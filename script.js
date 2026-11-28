@@ -6,7 +6,7 @@ for (const button of document.querySelectorAll('.choose-design')) {
   button.addEventListener('click', () => {
     designSelect.value = button.dataset.design;
     formMessage.classList.remove('error');
-    formMessage.textContent = `Выбрано: ${designSelect.value}. Оставь контакты, чтобы обсудить заказ.`;
+    formMessage.textContent = `Понравился вариант «${designSelect.value}»? Оставь контакты — обсудим детали.`;
     document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
     document.getElementById('customerName').focus({ preventScroll: true });
   });
@@ -18,12 +18,11 @@ orderForm.addEventListener('submit', (event) => {
   const telegram = document.getElementById('telegram').value.trim().replace(/^@+/, '');
 
   if (!name || !telegram) {
-    formMessage.textContent = 'Заполни имя и Telegram, чтобы отправить заявку.';
+    formMessage.textContent = 'Проверь имя и Telegram — без них не получится связаться.';
     formMessage.classList.add('error');
     return;
   }
 
   formMessage.classList.remove('error');
-  formMessage.textContent = 'Заявка принята! Скоро напишу тебе в Telegram.';
-  orderForm.reset();
+  formMessage.textContent = `Спасибо, ${name}! Это демо-форма: заявка пока не отправлена.`;
 });
